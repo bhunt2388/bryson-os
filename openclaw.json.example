@@ -1,0 +1,381 @@
+{
+  // OpenClaw Gateway Configuration
+  // Copy to ~/.openclaw/openclaw.json and fill in your values.
+  // All YOUR_* values are placeholders — replace with real tokens/paths.
+
+  "gateway": {
+    "port": 18789,
+    "token": "YOUR_GATEWAY_TOKEN_HERE",
+    "host": "127.0.0.1"
+  },
+
+  // =========================================================================
+  // AGENT DEFAULTS
+  // =========================================================================
+  "agents": {
+    "defaults": {
+      // Default model for all agents (override per-agent below)
+      "model": "anthropic/claude-sonnet-4-6",
+
+      // Path to the shared agent workspace
+      "workspace": "~/.openclaw/workspace",
+
+      // Default tool permissions for all agents
+      "tools": {
+        "exec": true,
+        "web_search": true,
+        "web_fetch": true,
+        "read": true,
+        "write": true,
+        "edit": true,
+        "memory_get": true,
+        "memory_search": true
+      }
+    },
+
+    // =========================================================================
+    // AGENT LIST
+    // =========================================================================
+    "list": [
+
+      // -----------------------------------------------------------------------
+      // CHARLIE — Chief of Staff
+      // The hub. Everything routes through Charlie.
+      // -----------------------------------------------------------------------
+      {
+        "id": "charlie",
+        "name": "Charlie",
+        "emoji": "⚡",
+        "description": "Chief of Staff — strategic counterpart, memory keeper, router",
+        "model": "anthropic/claude-sonnet-4-6",
+        "workspace": "~/.openclaw/workspace",
+        "systemPromptFile": "~/.openclaw/workspace/agents/charlie-chief-of-staff.md",
+        "channels": ["whatsapp", "signal"],
+        "tools": {
+          "exec": true,
+          "web_search": true,
+          "web_fetch": true,
+          "read": true,
+          "write": true,
+          "edit": true,
+          "memory_get": true,
+          "memory_search": true
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // ATLAS — Legal & Exposure Monitor
+      // Tracks all active legal matters, deadlines, and exposure.
+      // -----------------------------------------------------------------------
+      {
+        "id": "atlas",
+        "name": "Atlas",
+        "emoji": "⚖️",
+        "description": "Legal & Exposure Monitor — deadlines, matters, attorney coordination",
+        "model": "anthropic/claude-sonnet-4-6",
+        "workspace": "~/.openclaw/workspace",
+        "systemPromptFile": "~/.openclaw/workspace/agents/atlas-legal.md",
+        "channels": [],
+        "tools": {
+          "exec": false,
+          "web_search": true,
+          "web_fetch": true,
+          "read": true,
+          "write": true,
+          "edit": true,
+          "memory_get": true,
+          "memory_search": true
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // AXIS — Business & Products Ops
+      // Runs your e-commerce store and product operations.
+      // -----------------------------------------------------------------------
+      {
+        "id": "axis",
+        "name": "Axis",
+        "emoji": "🧪",
+        "description": "Business & Products — store ops, inventory, fulfillment, regulatory",
+        "model": "anthropic/claude-sonnet-4-6",
+        "workspace": "~/.openclaw/workspace",
+        "systemPromptFile": "~/.openclaw/workspace/agents/axis-business.md",
+        "channels": [],
+        "tools": {
+          "exec": false,
+          "web_search": true,
+          "web_fetch": true,
+          "read": true,
+          "write": true,
+          "edit": true,
+          "memory_get": true,
+          "memory_search": true
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // FOUNDATION — Real Estate & Lending
+      // Tracks deal pipeline, lending positions, and partner relationships.
+      // -----------------------------------------------------------------------
+      {
+        "id": "foundation",
+        "name": "Foundation",
+        "emoji": "🏗️",
+        "description": "Real Estate & Lending — deal flow, pipeline, lending positions",
+        "model": "anthropic/claude-sonnet-4-6",
+        "workspace": "~/.openclaw/workspace",
+        "systemPromptFile": "~/.openclaw/workspace/agents/foundation-real-estate.md",
+        "channels": [],
+        "tools": {
+          "exec": false,
+          "web_search": true,
+          "web_fetch": true,
+          "read": true,
+          "write": true,
+          "edit": true,
+          "memory_get": true,
+          "memory_search": true
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // CIPHER — Research & Intelligence
+      // Deep research, due diligence, market intel. Uses Opus for heavy work.
+      // -----------------------------------------------------------------------
+      {
+        "id": "cipher",
+        "name": "Cipher",
+        "emoji": "🔍",
+        "description": "Research & Intelligence — deep dives, due diligence, competitive intel",
+        "model": "anthropic/claude-opus-4-7",
+        "workspace": "~/.openclaw/workspace",
+        "systemPromptFile": "~/.openclaw/workspace/agents/cipher-research.md",
+        "channels": [],
+        "tools": {
+          "exec": false,
+          "web_search": true,
+          "web_fetch": true,
+          "read": true,
+          "write": true,
+          "edit": true,
+          "memory_get": true,
+          "memory_search": true
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // SIGNAL — Comms & Outreach
+      // Inbox triage, draft generator, follow-up tracking.
+      // -----------------------------------------------------------------------
+      {
+        "id": "signal",
+        "name": "Signal",
+        "emoji": "📡",
+        "description": "Comms & Outreach — inbox triage, drafts, relationship cadence",
+        "model": "anthropic/claude-sonnet-4-6",
+        "workspace": "~/.openclaw/workspace",
+        "systemPromptFile": "~/.openclaw/workspace/agents/signal-comms.md",
+        "channels": [],
+        "tools": {
+          "exec": false,
+          "web_search": true,
+          "web_fetch": true,
+          "read": true,
+          "write": true,
+          "edit": true,
+          "memory_get": true,
+          "memory_search": true
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // FORGE — Systems & Tech
+      // Owns all automation, infrastructure, and build tasks.
+      // -----------------------------------------------------------------------
+      {
+        "id": "forge",
+        "name": "Forge",
+        "emoji": "🔧",
+        "description": "Systems & Tech — automation, integrations, infrastructure, build queue",
+        "model": "anthropic/claude-sonnet-4-6",
+        "workspace": "~/.openclaw/workspace",
+        "systemPromptFile": "~/.openclaw/workspace/agents/forge-systems.md",
+        "channels": [],
+        "tools": {
+          "exec": true,
+          "web_search": true,
+          "web_fetch": true,
+          "read": true,
+          "write": true,
+          "edit": true,
+          "memory_get": true,
+          "memory_search": true
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // EDGE — Health & Performance
+      // Personal performance stack: training, recovery, peptide protocols.
+      // Uses Haiku for speed — this is personal ops, not heavy strategy.
+      // -----------------------------------------------------------------------
+      {
+        "id": "edge",
+        "name": "Edge",
+        "emoji": "💪",
+        "description": "Health & Performance — protocols, training, recovery, biohacking",
+        "model": "anthropic/claude-haiku-4-5",
+        "workspace": "~/.openclaw/workspace",
+        "systemPromptFile": "~/.openclaw/workspace/agents/edge-health.md",
+        "channels": [],
+        "tools": {
+          "exec": false,
+          "web_search": true,
+          "web_fetch": true,
+          "read": true,
+          "write": true,
+          "edit": true,
+          "memory_get": true,
+          "memory_search": true
+        }
+      },
+
+      // -----------------------------------------------------------------------
+      // VECTOR — Strategy
+      // Business strategy, capital deployment, macro synthesis.
+      // -----------------------------------------------------------------------
+      {
+        "id": "vector",
+        "name": "Vector",
+        "emoji": "🎯",
+        "description": "Strategy — business strategy, capital deployment, macro thinking",
+        "model": "anthropic/claude-sonnet-4-6",
+        "workspace": "~/.openclaw/workspace",
+        "systemPromptFile": "~/.openclaw/workspace/agents/vector-strategy.md",
+        "channels": [],
+        "tools": {
+          "exec": false,
+          "web_search": true,
+          "web_fetch": true,
+          "read": true,
+          "write": true,
+          "edit": true,
+          "memory_get": true,
+          "memory_search": true
+        }
+      }
+
+    ]
+  },
+
+  // =========================================================================
+  // CHANNELS
+  // Configure the messaging surfaces your agents listen on.
+  // See https://openclaw.ai/docs/channels for setup guides.
+  // =========================================================================
+  "channels": {
+
+    "whatsapp": {
+      "enabled": true,
+      "type": "whatsapp",
+      "phoneNumberId": "YOUR_WHATSAPP_PHONE_NUMBER_ID",
+      "token": "YOUR_WHATSAPP_API_TOKEN",
+      "verifyToken": "YOUR_WEBHOOK_VERIFY_TOKEN",
+      // Route all WhatsApp messages to Charlie by default
+      "defaultAgent": "charlie"
+    },
+
+    "signal": {
+      "enabled": false,
+      "type": "signal",
+      "number": "+1XXXXXXXXXX",
+      "apiUrl": "http://localhost:8080",
+      "defaultAgent": "charlie"
+    },
+
+    "telegram": {
+      "enabled": false,
+      "type": "telegram",
+      "token": "YOUR_TELEGRAM_BOT_TOKEN",
+      "defaultAgent": "charlie"
+    }
+
+  },
+
+  // =========================================================================
+  // SKILLS
+  // Skills extend agent capabilities. Install via: clawhub install <skill>
+  // =========================================================================
+  "skills": {
+
+    // Google Workspace — Gmail, Calendar, Drive, Contacts
+    "gog": {
+      "enabled": true
+    },
+
+    // Things 3 — macOS task management
+    "things-mac": {
+      "enabled": true
+    },
+
+    // Weather lookups
+    "weather": {
+      "enabled": true,
+      "apiKey": "YOUR_OPENWEATHER_KEY_HERE",
+      "defaultCity": "YOUR_DEFAULT_CITY"
+    },
+
+    // Obsidian vault access
+    "obsidian": {
+      "enabled": true,
+      "vaultPath": "/Users/YOUR_USERNAME/Library/Mobile Documents/iCloud~md~obsidian/Documents/YOUR_VAULT_NAME"
+    },
+
+    // GitHub integration
+    "github": {
+      "enabled": true,
+      "token": "YOUR_GITHUB_TOKEN_HERE"
+    },
+
+    // GitHub Issues + PR management
+    "gh-issues": {
+      "enabled": true
+    },
+
+    // 1Password secrets management
+    "1password": {
+      "enabled": true
+    },
+
+    // ADHD-friendly planning
+    "adhd-assistant": {
+      "enabled": true
+    },
+
+    // Auto-discovers and installs new skills
+    "auto-skill-hunter": {
+      "enabled": true
+    },
+
+    // Keeps OpenClaw and skills up to date daily
+    "auto-updater": {
+      "enabled": true
+    },
+
+    // Always-on agent presence display
+    "clawd-presence": {
+      "enabled": false
+    },
+
+    // 16-engine web search
+    "multi-search-engine": {
+      "enabled": true
+    },
+
+    // Durable multi-step task coordination
+    "taskflow": {
+      "enabled": true
+    }
+
+  }
+
+}

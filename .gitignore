@@ -1,0 +1,11 @@
+.env
+*.secret
+credentials/
+*.key
+openclaw.json
+memory/
+logs/
+tmp/
+research/
+*.db
+node_modules/
